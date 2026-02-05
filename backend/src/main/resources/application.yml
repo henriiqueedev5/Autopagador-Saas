@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:sqlite:./autopagador.db}
+    username: ${DATABASE_USER:}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.community.dialect.SQLiteDialect
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me}
+    issuer: ${JWT_ISSUER:autopagador}
+    access-expiration-minutes: ${JWT_ACCESS_MINUTES:15}
+    refresh-expiration-days: ${JWT_REFRESH_DAYS:7}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  mercadopago:
+    access-token: ${MERCADO_PAGO_ACCESS_TOKEN:change-me}
+    webhook-secret: ${MERCADO_PAGO_WEBHOOK_SECRET:change-me}
+    notification-url: ${MERCADO_PAGO_NOTIFICATION_URL:http://localhost:8080/api/webhook/mercadopago}
+
+logging:
+  level:
+    root: INFO
+    com.autopagador: DEBUG
